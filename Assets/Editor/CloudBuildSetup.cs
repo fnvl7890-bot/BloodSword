@@ -7,6 +7,10 @@ public static class CloudBuildSetup
     public static void PreExport()
     {
         Setup.Generate();
+        PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
+        PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel23;
+        EditorUserBuildSettings.buildAppBundle = false;
 
         if (!File.Exists("Assets/Battle.unity"))
             throw new System.Exception("Battle scene missing");
