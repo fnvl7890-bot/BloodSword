@@ -1,20 +1,15 @@
 using UnityEditor;
+using UnityEngine;
 using System.IO;
 
-[InitializeOnLoad]
 public static class CloudBuildSetup
 {
-    static CloudBuildSetup()
+    public static void PreExport()
     {
-        EditorApplication.delayCall += Prepare;
-    }
+        Setup.Generate();
 
-    public static void Prepare()
-    {
         if (!File.Exists("Assets/Battle.unity"))
-        {
-            Setup.Generate();
-        }
+            throw new System.Exception("Battle scene missing");
 
         EditorBuildSettings.scenes = new[]
         {
@@ -23,5 +18,6 @@ public static class CloudBuildSetup
         };
 
         AssetDatabase.SaveAssets();
+        Debug.Log("BloodSword scene ready");
     }
 }
