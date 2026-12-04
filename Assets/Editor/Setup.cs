@@ -1,0 +1,8 @@
+using UnityEditor; using UnityEditor.SceneManagement; using UnityEngine; using UnityEngine.Rendering; using UnityEngine.Rendering.Universal;
+public static class Setup {
+[MenuItem("Blood Sword/Generate Game Scene")]
+public static void Generate(){
+foreach(var path in AssetDatabase.FindAssets("_normal t:Texture2D")){var imp=AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(path)) as TextureImporter;if(imp!=null){imp.textureType=TextureImporterType.NormalMap;imp.SaveAndReimport();}} foreach(var guid in AssetDatabase.FindAssets("skin t:Texture2D")){var imp=AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(guid)) as TextureImporter;if(imp!=null){imp.maxTextureSize=4096;imp.SaveAndReimport();}} AssetDatabase.DeleteAsset("Assets/BloodRenderer.asset");AssetDatabase.DeleteAsset("Assets/BloodURP.asset"); var renderer=ScriptableObject.CreateInstance<UniversalRendererData>(); AssetDatabase.CreateAsset(renderer,"Assets/BloodRenderer.asset");
+var pipeline=UniversalRenderPipelineAsset.Create(renderer); AssetDatabase.CreateAsset(pipeline,"Assets/BloodURP.asset"); GraphicsSettings.defaultRenderPipeline=pipeline; QualitySettings.renderPipeline=pipeline;
+var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single); new GameObject("Blood Sword").AddComponent<Battle>(); EditorSceneManager.SaveScene(scene,"Assets/Battle.unity"); EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene("Assets/Battle.unity",true)}; PlayerSettings.defaultInterfaceOrientation=UIOrientation.LandscapeLeft; PlayerSettings.companyName="Blood Sword Studio"; PlayerSettings.productName="Blood Sword V9"; PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android,"com.bloodsword.v9"); AssetDatabase.SaveAssets(); }
+}

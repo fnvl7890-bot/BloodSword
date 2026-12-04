@@ -1,0 +1,5 @@
+using UnityEditor; using UnityEditor.Build.Reporting; using System.IO;
+public static class AndroidBuild {
+[MenuItem("Blood Sword/Build Android APK")]
+public static void Build(){Setup.Generate();PlayerSettings.Android.minSdkVersion=AndroidSdkVersions.AndroidApiLevel23;PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android,ScriptingImplementation.IL2CPP);PlayerSettings.Android.targetArchitectures=AndroidArchitecture.ARM64;PlayerSettings.Android.useCustomKeystore=false;EditorUserBuildSettings.buildAppBundle=false;Directory.CreateDirectory("Builds");var report=BuildPipeline.BuildPlayer(new[]{"Assets/Battle.unity"},"Builds/BloodSwordV9.apk",BuildTarget.Android,BuildOptions.None);if(report.summary.result!=BuildResult.Succeeded)throw new System.Exception("Android build failed: "+report.summary.result);}
+}
